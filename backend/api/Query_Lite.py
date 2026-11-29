@@ -62,31 +62,42 @@ def _get_conversation(conn, conversation_id):
     return dict(row)
 
 
-# ---- Helpers used by the chat flow (Redis <-> SQLite) ----
+# ---- Transcript storage used by the chat flow ----
 
-def read_messages(conversation_id):
-    """Saved messages of a conversation, oldest first (empty if it has none or doesn't exist)."""
+def read_transcript(conversation_id):
+    """Return the ordered transcript and its latest message ID from one snapshot."""
     with _connect() as conn:
         rows = conn.execute(
-            "SELECT role, content, retrievals FROM messages WHERE conversation_id = ? ORDER BY id", (conversation_id,)
+            "SELECT id, role, content, retrievals FROM messages WHERE conversation_id = ? ORDER BY id",
+            (conversation_id,),
         ).fetchall()
-    return [_message(row) for row in rows]
+    revision = rows[-1]["id"] if rows else None
+    messages = []
+    for row in rows:
+        message = _message(row)
+        del message["id"]
+        messages.append(message)
+    return messages, revision
 
 
-def replace_messages(conversation_id, messages):
-    """Save a conversation's full message list (the dump from Redis), replacing what was stored before."""
-    new_rows = [(m["role"], m["content"], json.dumps(m["retrievals"]) if m.get("retrievals") else None)
-                for m in messages]
+def append_messages(conversation_id, messages, expected_revision):
+    """Commit all messages together if the transcript still matches the agent's snapshot."""
+    rows = [
+        (conversation_id, message["role"], message["content"],
+         json.dumps(message["retrievals"]) if message.get("retrievals") else None)
+        for message in messages
+    ]
     with _connect() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        revision = conn.execute(
+            "SELECT MAX(id) FROM messages WHERE conversation_id = ?", (conversation_id,)
+        ).fetchone()[0]
+        if revision != expected_revision:
+            raise HTTPException(409, "The conversation changed while processing. Please try again.")
         conn.execute("INSERT OR IGNORE INTO conversations (id) VALUES (?)", (conversation_id,))
-        old_rows = [tuple(row) for row in conn.execute(
-            "SELECT role, content, retrievals FROM messages WHERE conversation_id = ? ORDER BY id", (conversation_id,))]
-        if old_rows == new_rows:
-            return  # nothing new; keep its place in the sidebar
-        conn.execute("DELETE FROM messages WHERE conversation_id = ?", (conversation_id,))
         conn.executemany(
             "INSERT INTO messages (conversation_id, role, content, retrievals) VALUES (?, ?, ?, ?)",
-            [(conversation_id, *row) for row in new_rows],
+            rows,
         )
         conn.execute("UPDATE conversations SET updated_at = datetime('now') WHERE id = ?", (conversation_id,))
 
