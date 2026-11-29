@@ -7,7 +7,7 @@
 | Name                   | GitHub Handle | Contribution                                                             |
 |------------------------|---------------|--------------------------------------------------------------------------|
 | Bhoomi Patni           | @bhoomipatni  | Researched, compared, and evaluated multiple embedding models to identify the most suitable option for our RAG pipeline, providing a data-driven rationale for the final model selection|
-| Pratima Nallapareddy   | @PratimaNallapareddy|  Preprocessing and EDA Research                                                                        |
+| Pratima Nallapareddy   | @PratimaNallapareddy|  Preprocessing, EDA Research, Preservation of chat history, & backend bug fixes                                                                   |
 | Brianna Wilkins        | @b1wilks             | Benchmark Questions                                                                          |
 | Samita Bomasamudram    | @samita-boma  |                                                                          |
 | Matias Freire          | @MatiasPF1       |           Backend/Frontend & Rag  Pipeline                                                             |
