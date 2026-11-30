@@ -62,7 +62,7 @@ export default function Home() {
     return id;
   };
 
-  // Send a message to the agent; it reads the conversation so far from Redis.
+  // Send a message to the agent; it reads the saved conversation.
   const ask = async (question, context) => {
     setError(null);
     const content = context ? `${question}\n\nContext: ${context}` : question;
@@ -81,7 +81,7 @@ export default function Home() {
     }
   };
 
-  // Switch conversation: the backend dumps the current one to SQLite and loads this one into Redis.
+  // Switch to the saved transcript.
   const openConversation = (id) => {
     if (id === activeId) return;
     const previousId = activeId;
@@ -95,7 +95,7 @@ export default function Home() {
       .finally(() => setLoading(false));
   };
 
-  // New chat: dump the current conversation and go back to the start screen.
+  // New chat: close the current conversation and go back to the start screen.
   const newChat = () => {
     if (activeId) send("POST", `/api/conversations/${activeId}/dump`).catch(() => {});
     setActiveId(null);
