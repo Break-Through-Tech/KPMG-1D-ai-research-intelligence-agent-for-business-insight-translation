@@ -34,6 +34,14 @@ def query_embedding_text(text: str, provider: str) -> str:
     return f"query: {text}" if provider == "sentence-transformers-e5" else text
 
 
+def embedding_device() -> str:
+    """Use the GPU when PyTorch can see one (CUDA build on the host), else the CPU (Docker image)."""
+
+    import torch
+
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 def build_embedding_function(config: IndexingConfig):
     """Create the embedding function selected by the indexing configuration."""
 
@@ -43,9 +51,11 @@ def build_embedding_function(config: IndexingConfig):
             api_key_env_var="OPENAI_API_KEY",
         )
     if config.embedding_provider == "sentence-transformers":
-        return SentenceTransformerEmbeddingFunction(model_name=config.embedding_model)
+        # return SentenceTransformerEmbeddingFunction(model_name=config.embedding_model)
+        return SentenceTransformerEmbeddingFunction(model_name=config.embedding_model, device=embedding_device())
     if config.embedding_provider == "sentence-transformers-e5":
-        return E5EmbeddingFunction(model_name=config.embedding_model)
+        # return E5EmbeddingFunction(model_name=config.embedding_model)
+        return E5EmbeddingFunction(model_name=config.embedding_model, device=embedding_device())
     raise ValueError(f"Unsupported embedding provider: {config.embedding_provider}")
 
 

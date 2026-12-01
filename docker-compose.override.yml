@@ -1,0 +1,38 @@
+# Development mode. Compose merges this file into docker-compose.yml automatically, so a plain
+#   docker compose up
+# runs the app at http://localhost:8080 with the source folders mounted into the containers:
+# saving a file updates the running app, with no rebuild.
+#
+# Still needs a rebuild (docker compose up --build): changes to requirements.txt.
+# To run the built images instead (nginx + compiled UI), leave this file out:
+#   docker compose -f docker-compose.yml up --build
+services:
+  backend:
+    # Same server as the image, restarted by uvicorn whenever a Python file changes.
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--reload", "--reload-dir", "/app/backend", "--reload-dir", "/app/src"]
+    environment:
+      # File-change events don't cross from Windows/macOS into the container; poll instead.
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - ./backend:/app/backend
+      - ./src:/app/src
+
+  ui:
+    # The Vite dev server (hot reload) instead of the nginx image. It listens on port 80 inside
+    # the container, so the 8080:80 mapping from docker-compose.yml still applies.
+    build: !reset null
+    image: node:22-alpine
+    working_dir: /app
+    # npm install is quick when nothing changed, and picks up new dependencies in package.json.
+    command: sh -c "npm install --no-audit --no-fund && exec npx vite --host 0.0.0.0 --port 80"
+    environment:
+      API_TARGET: http://backend:8000   # where vite.config.js forwards /api
+      VITE_USE_POLLING: "true"          # same reason as WATCHFILES_FORCE_POLLING above
+    volumes:
+      - ./ui/react:/app
+      # Linux packages live in their own volume; the node_modules folder on the host isn't used.
+      - ui-node-modules:/app/node_modules
+
+volumes:
+  ui-node-modules:

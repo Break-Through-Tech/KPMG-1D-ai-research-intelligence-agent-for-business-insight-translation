@@ -1,5 +1,9 @@
-# Run the whole app:  docker compose up --build    then open http://localhost:8080
+# Run the whole app:  docker compose up    then open http://localhost:8080
 # Needs a .env in the repository root with ANTHROPIC_API_KEY (copy .env.example).
+#
+# docker-compose.override.yml is merged in automatically and turns this into development mode
+# (source mounted, live reload). To run the built images defined here on their own:
+#   docker compose -f docker-compose.yml up --build
 services:
   redis:
     image: redis:7-alpine

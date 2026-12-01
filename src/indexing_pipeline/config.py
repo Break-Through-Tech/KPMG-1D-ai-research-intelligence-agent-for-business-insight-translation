@@ -18,8 +18,12 @@ class IndexingConfig:
     chroma_directory: Path = Path("data/chroma")
 
     # Embedding model and the ChromaDB collection with one entry per paper
-    embedding_model: str = "intfloat/e5-large-v2"
-    embedding_provider: str = "sentence-transformers-e5"
+    # E5-large (embedding benchmark pick, slow on CPU). To switch back: uncomment these two lines,
+    # comment the MiniLM pair below, restart the backend and run Store.
+    # embedding_model: str = "intfloat/e5-large-v2"
+    # embedding_provider: str = "sentence-transformers-e5"
+    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_provider: str = "sentence-transformers"
     papers_collection: str = "papers"
 
     # ChromaDB collection with one entry per validated passage

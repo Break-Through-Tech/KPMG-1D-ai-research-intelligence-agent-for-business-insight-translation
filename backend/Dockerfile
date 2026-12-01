@@ -9,7 +9,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # CPU-only PyTorch first, so sentence-transformers doesn't pull the multi-GB CUDA build.
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+# RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Default stays CPU-only. docker-compose.override.yml can pass a CUDA index (…/whl/cu130) to use an NVIDIA GPU.
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+RUN pip install torch --index-url ${TORCH_INDEX_URL}
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
