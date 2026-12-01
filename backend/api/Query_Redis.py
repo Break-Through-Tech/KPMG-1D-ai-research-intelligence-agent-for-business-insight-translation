@@ -17,3 +17,8 @@ def get_messages(conversation_id):
     """Read the cached transcript in order, if present."""
     key = f"conversation:{conversation_id}:messages"
     return [json.loads(item) for item in _redis.lrange(key, 0, -1)]
+
+
+def delete_messages(conversation_id):
+    """Remove a cached transcript, so a deleted conversation can't be recovered from Redis later."""
+    _redis.delete(f"conversation:{conversation_id}:messages")

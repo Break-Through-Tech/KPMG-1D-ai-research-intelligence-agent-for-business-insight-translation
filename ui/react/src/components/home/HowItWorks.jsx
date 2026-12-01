@@ -3,13 +3,19 @@ import { Link } from "react-router";
 // "How it works" flow diagram. Replaces the mascot while open.
 export default function HowItWorks() {
   return (
-    <section className="animate-fade-in motion-reduce:animate-none" aria-label="How it works">
+    <section className="animate-fade-in" aria-label="How it works">
       <div className="relative mb-8">
-        <p className="text-center text-[15px] text-white/85 max-phone:text-left">How KAI answers your question</p>
+        <p className="text-center text-[15px] font-bold text-white/90 max-phone:text-left">How KAI answers your question</p>
         <Link
           to="/"
-          className="absolute right-0 top-1/2 -translate-y-1/2 text-[14px] font-semibold text-white border-b-2 border-kpmg-cyan hover:text-kpmg-cyan"
+          className={
+            "absolute right-0 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 h-8 pl-2.5 pr-3.5 text-[13.5px] font-bold " +
+            "text-white bg-white/10 rounded-full transition duration-200 ease-spring hover:bg-white/20 active:scale-95"
+          }
         >
+          <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-2">
+            <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
+          </svg>
           Close
         </Link>
       </div>
@@ -19,10 +25,10 @@ export default function HowItWorks() {
   );
 }
 
-const laneText = "text-[13px] font-bold tracking-[.16em] fill-white/75";
-const arrowLine = "stroke-white/85";
-const arrowLabel = "text-[14px] font-semibold fill-white";
-const pillText = "text-[14px] font-semibold fill-kpmg-navy";
+const laneText = "text-[13px] font-extrabold tracking-[.12em] fill-white/65";
+const arrowLine = "stroke-white/85 [stroke-linecap:round]";
+const arrowLabel = "text-[14px] font-bold fill-white";
+const pillText = "text-[14px] font-bold fill-kpmg-navy";
 
 // White card with an icon disc, a title and two lines of description.
 function FlowCard({ x, y, title, lines, children }) {
@@ -31,14 +37,14 @@ function FlowCard({ x, y, title, lines, children }) {
   // Remove it to show the icons' own fill colours.
   return (
     <g className="[&_rect]:fill-white">
-      <rect x={x} y={y} width="190" height="150" rx="14" className="fill-white" />
-      <circle cx={cx} cy={y + 48} r="30" className="fill-[#eef1ff]" />
+      <rect x={x} y={y} width="190" height="150" rx="24" className="fill-white" />
+      <circle cx={cx} cy={y + 48} r="30" className="fill-kpmg-lavender" />
       {children}
-      <text x={cx} y={y + 102} textAnchor="middle" className="text-[18px] font-bold fill-kpmg-navy">
+      <text x={cx} y={y + 102} textAnchor="middle" className="text-[18px] font-extrabold fill-kpmg-navy">
         {title}
       </text>
       {lines.map((line, i) => (
-        <text key={line} x={cx} y={y + 122 + i * 16} textAnchor="middle" className="text-[13px] fill-[#5b6580]">
+        <text key={line} x={cx} y={y + 122 + i * 16} textAnchor="middle" className="text-[13px] font-semibold fill-muted">
           {line}
         </text>
       ))}
@@ -114,7 +120,7 @@ function FlowDiagram() {
       <g className={arrowLine} strokeWidth="2">
         <line x1="202" y1="426" x2="556" y2="426" markerEnd="url(#arw)" />
       </g>
-      <g className="stroke-kpmg-cyan" strokeWidth="2">
+      <g className="stroke-kpmg-cyan [stroke-linecap:round]" strokeWidth="2">
         <line x1="558" y1="478" x2="204" y2="478" markerEnd="url(#arw-c)" />
       </g>
 

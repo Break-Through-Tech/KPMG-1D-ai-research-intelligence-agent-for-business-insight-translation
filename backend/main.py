@@ -4,7 +4,7 @@ import threading
 
 from fastapi import FastAPI
 
-from api import Query_Chroma, Query_Lite, Search_Chroma, conversations
+from api import Query_Chroma, Query_Lite, Search_Chroma, conversations, reports
 from api.pipeline import retrieve, store
 
 # Load the agent's embedding model in the background so the first question doesn't wait for it.
@@ -17,3 +17,4 @@ app.include_router(Query_Chroma.router)
 app.include_router(Search_Chroma.router)
 app.include_router(conversations.router)
 app.include_router(Query_Lite.router)
+app.include_router(reports.router)

@@ -70,13 +70,25 @@ def dump_conversation(conversation_id: str):
     return {"id": conversation_id, "dumped": True}
 
 
+@router.delete("/conversations/{conversation_id}")
+def delete_conversation(conversation_id: str):
+    """Delete a conversation for good from durable storage (SQLite).
+    Any legacy Redis copy goes first, or _read_transcript could recover it back into SQLite."""
+    try:
+        Query_Redis.delete_messages(conversation_id)
+    except (redis.ConnectionError, redis.TimeoutError):
+        pass  # Redis is optional now: if it isn't running there is no legacy copy to recover
+    Query_Lite.delete_conversation(conversation_id)
+    return {"id": conversation_id, "deleted": True}
+
+
 @router.post("/conversations/{conversation_id}/chat")
 def send_message(conversation_id: str, request: ChatRequest):
     """Generate a reply from the saved transcript and persist the completed exchange."""
     history, revision = _read_transcript(conversation_id)
     question = {"role": "user", "content": request.content}
     try:
-        reply = {"role": "agent", **chat([*history, question])}
+        reply = {"role": "agent", **chat(conversation_id, [*history, question])}
     except (anthropic.APIError, RuntimeError) as error:
         raise HTTPException(502, f"Agent could not reply: {error}") from error
     Query_Lite.append_messages(conversation_id, [question, reply], revision)

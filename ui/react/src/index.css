@@ -6,39 +6,148 @@
   --color-kpmg-cobalt: #00338d;   /* page background */
   --color-kpmg-blue: #1e49e2;     /* banner, primary actions */
   --color-kpmg-purple: #7213ea;   /* banner gradient */
-  --color-kpmg-cyan: #00b8f5;     /* active underline, highlights */
+  --color-kpmg-cyan: #00b8f5;     /* active dot, focus ring, highlights */
   --color-kpmg-lavender: #eceefb; /* light panel */
 
   --color-ink: #0c233c;
   --color-muted: #44506a;
+  --color-faint: #8a93ab;         /* placeholders, tertiary text */
   --color-line: #d3d8ef;
   --color-wire: #8e9ad0;
+  --color-mist: #f4f6fc;          /* light page background, quiet fills */
+  --color-danger: #b42318;
 
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Bahnschrift SemiBold Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", var(--font-sans);
+  /* Nunito is self-hosted through @fontsource-variable/nunito (imported in main.jsx). */
+  --font-sans: "Nunito Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* Desktop-first breakpoints matching the original max-width: 1100px / 680px queries */
   --breakpoint-tab: 1101px;
   --breakpoint-phone: 681px;
 
-  --animate-float: float 5s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.3s ease;
-  --animate-fade-in-fast: fade-in 0.2s ease;
+  --shadow-soft: 0 1px 2px rgb(12 35 60 / 0.04), 0 10px 28px -12px rgb(12 35 60 / 0.16);
+  --shadow-float: 0 2px 4px rgb(12 35 60 / 0.04), 0 22px 48px -20px rgb(12 35 60 / 0.42);
+
+  /* Slight overshoot, for hover and press feedback */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-fade-in-fast: fade-in 0.2s ease both;
+  --animate-pop: pop 0.45s var(--ease-spring) both;
+  --animate-blink: blink 5.5s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-dot: dot 1.2s ease-in-out infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: none; }
   }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes blink {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.08); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.75); }
+  }
+  @keyframes dot {
+    0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-5px); }
+  }
+}
+
+/* The blue canvas behind the home page and the Database Monitor banner. */
+@utility bg-banner {
+  background-image: linear-gradient(160deg, var(--color-kpmg-blue) 0%, #1a3fc9 100%);
+}
+
+/* KAI's replies, rendered from Markdown by components/Markdown.jsx. */
+@layer components {
+  .kai-prose {
+    @apply text-[15.5px] leading-[1.7] text-ink wrap-break-word;
+
+    /* Even rhythm between blocks; a little extra air above headings. */
+    & > * + * { margin-top: 0.8em; }
+    & > :is(h1, h2, h3, h4, h5, h6):not(:first-child) { margin-top: 1.3em; }
+
+    /* Keep single line breaks the agent wrote inside a paragraph. */
+    & p { white-space: pre-wrap; }
+
+    & strong { @apply font-extrabold text-kpmg-navy; }
+    & em { @apply italic; }
+    & a { @apply font-bold text-kpmg-blue underline decoration-2 underline-offset-4 decoration-kpmg-blue/30 hover:decoration-kpmg-blue; }
+
+    & :is(h1, h2) { @apply text-[18px] font-extrabold leading-[1.35] text-kpmg-navy; }
+    & h3 { @apply text-[16.5px] font-extrabold leading-[1.4] text-kpmg-navy; }
+    & :is(h4, h5, h6) { @apply text-[15.5px] font-extrabold text-kpmg-navy; }
+
+    /* Bullets are small blue dots; numbers are blue and bold. */
+    & ul { @apply flex flex-col gap-1.5; }
+    & ul > li { @apply relative pl-[1.3em]; }
+    & ul > li::before { @apply content-[''] absolute left-[0.3em] top-[0.72em] size-1.5 rounded-full bg-kpmg-blue; }
+    & ol { @apply flex flex-col gap-1.5 pl-[1.5em] list-decimal; }
+    & ol > li::marker { @apply font-extrabold text-kpmg-blue; }
+    & li > :is(ul, ol), & li > p + p { margin-top: 0.4em; }
+    /* Task lists bring their own checkbox. */
+    & ul > li.task-list-item { @apply pl-0; }
+    & ul > li.task-list-item::before { content: none; }
+    & li.task-list-item input { @apply mr-2 accent-kpmg-blue; }
+
+    & code { @apply px-1.5 py-0.5 font-mono text-[0.86em] text-kpmg-navy bg-mist rounded-md; }
+    & pre { @apply px-4 py-3 text-[13px] leading-[1.6] bg-mist rounded-2xl overflow-x-auto; }
+    & pre code { @apply p-0 text-[1em] bg-transparent rounded-none; }
+
+    & blockquote { @apply pl-4 text-muted border-l-[3px] border-line rounded-xs; }
+    & hr { @apply border-0 border-t border-line/70; }
+
+    & table { @apply w-full text-left text-[14px] border-collapse; }
+    & th { @apply px-3 py-2 text-[12px] font-extrabold tracking-[.06em] uppercase text-faint border-b border-line; }
+    & td { @apply px-3 py-2 align-top border-b border-line/50; }
+    & tr:last-child td { @apply border-b-0; }
+  }
 }
 
 @layer base {
+  :root {
+    --header-h: 72px;
+  }
+  @media (max-width: 680px) {
+    :root {
+      --header-h: 64px;
+    }
+  }
+
   body {
-    @apply bg-kpmg-cobalt text-ink font-sans text-[16px] leading-[1.6] antialiased min-h-screen;
+    @apply bg-kpmg-cobalt text-ink font-sans text-[16px] font-medium leading-[1.6] antialiased min-h-screen;
   }
   summary::-webkit-details-marker { display: none; }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-kpmg-cyan) 35%, transparent);
+  }
+
+  /* One keyboard focus ring everywhere; it follows each control's own corner radius. */
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--color-kpmg-cyan);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

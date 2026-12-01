@@ -4,22 +4,23 @@ import { useState } from "react";
 export default function EmbeddingCard({ label, meta, text, vector }) {
   const [showText, setShowText] = useState(false);
   const [showVector, setShowVector] = useState(false);
-  const toggle = "text-[12.5px] font-semibold text-kpmg-blue hover:underline cursor-pointer";
+  const toggle =
+    "text-[12.5px] font-bold text-kpmg-blue rounded-full cursor-pointer underline-offset-4 decoration-2 hover:underline";
 
   return (
-    <article className="p-3.5 bg-white rounded-xl shadow-[inset_0_0_0_1px_#e6e9f5]">
-      <p className="flex flex-wrap items-baseline gap-x-2.5 text-[12.5px]">
-        <span className="font-bold text-kpmg-navy">{label}</span>
-        <span className="text-[#8a93ab]">{meta}</span>
+    <article className="p-4 bg-white rounded-2xl ring-1 ring-inset ring-line/50">
+      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px]">
+        <span className="font-extrabold text-kpmg-blue">{label}</span>
+        <span className="text-faint">{meta}</span>
       </p>
-      <p className={`mt-1.5 text-[13.5px] leading-[1.6] text-muted ${showText ? "" : "line-clamp-2"}`}>{text}</p>
+      <p className={`mt-2 text-[13.5px] leading-[1.6] text-muted ${showText ? "" : "line-clamp-2"}`}>{text}</p>
 
-      <p className="mt-2 font-mono text-[11.5px] text-[#6b7590] break-all">
+      <p className="mt-2.5 px-3 py-2 font-mono text-[11.5px] leading-[1.6] text-muted/80 bg-mist rounded-xl break-all">
         [{(showVector ? vector : vector.slice(0, 8)).map((v) => v.toFixed(4)).join(", ")}
         {showVector ? "" : ", …"}]
       </p>
 
-      <p className="mt-1.5 flex gap-4">
+      <p className="mt-2.5 flex gap-4 px-1">
         <button type="button" className={toggle} onClick={() => setShowText((s) => !s)}>
           {showText ? "Hide full text" : "Show full text"}
         </button>

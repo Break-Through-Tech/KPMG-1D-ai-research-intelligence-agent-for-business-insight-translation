@@ -6,12 +6,13 @@ export default function KaiMascot() {
         <KaiOwl />
         <div
           className={
-            "absolute -left-[6%] top-0 max-w-[230px] py-3.5 px-[18px] text-[14px] leading-[1.5] text-muted bg-white " +
-            "border border-line rounded-[16px_16px_16px_4px] shadow-[0_12px_30px_rgba(12,35,60,.1)] " +
-            "max-phone:static max-phone:max-w-none max-phone:mt-3"
+            // The small corner points at KAI; the bubble pops in just after the page loads.
+            "absolute -left-[6%] top-0 max-w-[236px] py-3.5 px-5 text-[14px] leading-[1.5] text-muted bg-white " +
+            "rounded-[22px] rounded-br-md shadow-float origin-bottom-right animate-pop [animation-delay:.3s] " +
+            "max-phone:static max-phone:max-w-none max-phone:mt-3 max-phone:rounded-[22px]"
           }
         >
-          <strong className="block text-kpmg-navy text-[15px]">Hi, I&apos;m KAI.</strong>
+          <strong className="block text-kpmg-navy text-[15px] font-extrabold">Hi, I&apos;m KAI.</strong>
           Ask me about recent AI research, I&apos;m an expert!!
         </div>
       </div>
@@ -25,7 +26,7 @@ function KaiOwl() {
       viewBox="0 0 480 500"
       role="img"
       aria-labelledby="kai-title"
-      className="block w-full h-auto drop-shadow-[0_30px_40px_rgba(30,73,226,.2)] animate-float motion-reduce:animate-none"
+      className="block w-full h-auto drop-shadow-[0_30px_40px_rgba(12,35,60,.22)] animate-float"
     >
       <title id="kai-title">KAI, a geometric owl research assistant wearing reading glasses</title>
       <defs>
@@ -60,13 +61,19 @@ function KaiOwl() {
         strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round"
       />
 
-      {/* Sparkles */}
-      <g fill="#ffffff">
-        <path d="M92 150 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".9" />
-        <path d="M392 118 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5z" fill="#00b8f5" />
-        <path d="M410 300 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" opacity=".7" />
-        <circle cx="120" cy="330" r="3" opacity=".6" />
-        <circle cx="360" cy="190" r="2.5" opacity=".7" />
+      {/* Sparkles: each one twinkles around its own centre, out of step with the others */}
+      <g fill="#ffffff" strokeLinejoin="round" className="*:animate-twinkle *:origin-center *:transform-fill">
+        <path d="M92 150 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" stroke="#ffffff" strokeWidth="3" />
+        <path
+          d="M392 118 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5z" fill="#00b8f5" stroke="#00b8f5"
+          strokeWidth="2.5" className="[animation-delay:-1.1s]"
+        />
+        <path
+          d="M428 232 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" stroke="#ffffff" strokeWidth="2"
+          className="[animation-delay:-2.2s]"
+        />
+        <circle cx="120" cy="330" r="3" className="[animation-delay:-0.6s]" />
+        <circle cx="360" cy="190" r="2.5" className="[animation-delay:-1.7s]" />
       </g>
 
       {/* Stack of research pages */}
@@ -84,9 +91,11 @@ function KaiOwl() {
       <ellipse cx="240" cy="440" rx="74" ry="13" fill="#0c233c" opacity=".16" />
 
       <g transform="translate(0 12)">
-        {/* Ear tufts */}
-        <path d="M172 190 L150 118 L218 166 Z" fill="#1e49e2" />
-        <path d="M308 190 L330 118 L262 166 Z" fill="#1e49e2" />
+        {/* Ear tufts (the matching stroke rounds off their tips) */}
+        <g fill="#1e49e2" stroke="#1e49e2" strokeWidth="12" strokeLinejoin="round">
+          <path d="M174 188 L156 128 L214 168 Z" />
+          <path d="M306 188 L324 128 L266 168 Z" />
+        </g>
 
         {/* Body */}
         <path
@@ -119,13 +128,15 @@ function KaiOwl() {
         <circle cx="194" cy="236" r="44" fill="#ffffff" />
         <circle cx="286" cy="236" r="44" fill="#ffffff" />
 
-        {/* Eyes */}
-        <circle cx="198" cy="238" r="24" fill="#00b8f5" />
-        <circle cx="282" cy="238" r="24" fill="#00b8f5" />
-        <circle cx="200" cy="240" r="15" fill="#0c233c" />
-        <circle cx="280" cy="240" r="15" fill="#0c233c" />
-        <circle cx="206" cy="232" r="5.5" fill="#ffffff" />
-        <circle cx="286" cy="232" r="5.5" fill="#ffffff" />
+        {/* Eyes (they blink every few seconds) */}
+        <g className="animate-blink origin-center transform-fill">
+          <circle cx="198" cy="238" r="24" fill="#00b8f5" />
+          <circle cx="282" cy="238" r="24" fill="#00b8f5" />
+          <circle cx="200" cy="240" r="15" fill="#0c233c" />
+          <circle cx="280" cy="240" r="15" fill="#0c233c" />
+          <circle cx="206" cy="232" r="5.5" fill="#ffffff" />
+          <circle cx="286" cy="232" r="5.5" fill="#ffffff" />
+        </g>
 
         {/* Reading glasses */}
         <g fill="none" stroke="#0c233c" strokeWidth="5">
@@ -138,7 +149,7 @@ function KaiOwl() {
         {/* Beak */}
         <path
           d="M240 266 L252 280 L240 298 L228 280 Z" fill="#00b8f5" stroke="#0c233c"
-          strokeWidth="2" strokeLinejoin="round"
+          strokeWidth="2.5" strokeLinejoin="round"
         />
 
         {/* Feet */}
