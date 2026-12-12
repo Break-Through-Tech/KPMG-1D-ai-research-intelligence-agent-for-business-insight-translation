@@ -231,6 +231,10 @@ These findings demonstrate that embedding model selection should align with busi
 * What would you do differently with more time/resources?
 * What additional datasets or techniques would you explore?
 
+Limitations: The current system is limited to arXiv research papers and faces trade-offs between retrieval accuracy and latency, along with potential citation inaccuracies.
+Future Improvements: With additional time and resources, we would improve citation verification, optimize retrieval performance, and conduct more extensive user testing.
+Additional Datasets and Techniques: We would explore additional academic databases, hybrid search, advanced reranking techniques, and alternative document chunking strategies.
+
 ---
 
 ## 📝 **License**
