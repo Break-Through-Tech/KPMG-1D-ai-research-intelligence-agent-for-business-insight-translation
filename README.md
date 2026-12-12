@@ -159,7 +159,39 @@ saved results with `--resume` after an interruption.
 * Model(s) used (e.g., CNN with transfer learning, regression models)
 * Feature selection and Hyperparameter tuning strategies
 * Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+Our project implements a Retrieval-Augmented Generation (RAG) pipeline to help KPMG teams efficiently discover, summarize, and verify AI research from arXiv.
 
+Models and Architecture
+
+Embedding Models: Evaluated eight pretrained embedding models to identify the optimal balance between retrieval accuracy and computational efficiency:
+
+all-MiniLM-L6-v2
+
+bge-small-en-v1.5
+
+all-mpnet-base-v2
+
+bge-base-en-v1.5
+
+bge-large-en-v1.5
+
+e5-large-v2
+
+e5-base-v2
+
+gte-base
+
+Model Optimization and Evaluation
+
+Rather than training models from scratch, we focused on evaluating pretrained embedding models and optimizing retrieval strategies. We explored model selection, top-k retrieval, and reranking to improve the relevance of retrieved research passages.
+
+The embedding models were evaluated using three primary metrics:
+
+Recall@5: Measures the proportion of relevant documents retrieved within the top five results.
+
+Mean Reciprocal Rank (MRR): Measures how highly the first relevant document is ranked.
+
+Retrieval Latency: Measures the time required to retrieve relevant documents.
 
 ---
 
