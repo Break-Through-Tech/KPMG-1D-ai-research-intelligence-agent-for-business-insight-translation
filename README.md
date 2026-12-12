@@ -207,6 +207,20 @@ Retrieval Latency: Measures the time required to retrieve relevant documents.
 
 * Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
 
+Key Findings
+
+Highest retrieval accuracy: E5-large-v2 achieved the highest Recall@5 and MRR, making it the strongest model in terms of retrieval quality.
+
+Fastest retrieval: MiniLM achieved the lowest average latency while maintaining competitive retrieval accuracy.
+
+Balanced performance: MPNet demonstrated a strong balance between retrieval quality and computational efficiency, with average latency below 200 milliseconds.
+
+Model size does not guarantee performance: Larger embedding models did not consistently outperform smaller models across all evaluation metrics.
+
+Research traceability: The prototype enables users to retrieve relevant research, generate summaries with citations, inspect supporting passages, and identify potential citation gaps.
+
+These findings demonstrate that embedding model selection should align with business priorities, including accuracy, responsiveness, scalability, and computational cost.
+
 ---
 
 ## 🚀 **Next Steps**
