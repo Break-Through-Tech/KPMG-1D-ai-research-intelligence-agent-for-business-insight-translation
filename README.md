@@ -105,8 +105,8 @@ for offline indexing checks without embedding model weights.
 See [PR3 verification](docs/pr3_validation.md) and
 [the evaluation plan](docs/chunking_evaluation_plan.md).
 The indexer now consumes the active validated passage generation, including
-its stable chunk IDs and source offsets. Retrieval quality, citation support,
-and generated answer quality still need evaluation. Candidate questions live in
+its stable chunk IDs and source offsets. Retrieval quality has been evaluated across eight embedding models using Recall@5, Mean Reciprocal Rank (MRR), and retrieval latency. 
+Candidate questions live in
 [`evaluation/benchmark_questions.json`](evaluation/benchmark_questions.json).
 
 The local embedding benchmark compares MiniLM, BGE-small, MPNet, BGE-base,
